@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "Fitness Tracker Server - API Collection (Updated)",
+    "_postman_id": "d6f4c0a1-1111-4000-8000-000000000000",
+    "description": "Complete collection for the Fitness Tracker backend. Uses x-user-email for protected endpoints and includes full sample bodies.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "http://localhost:3000/health", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["health"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /api/auth/signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"mysecret\",\n  \"name\": \"Alice\"\n}" },
+            "url": { "raw": "http://localhost:3000/api/auth/signup", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","auth","signup"] }
+          }
+        },
+        {
+          "name": "POST /api/auth/signin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"mysecret\"\n}" },
+            "url": { "raw": "http://localhost:3000/api/auth/signin", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","auth","signin"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "POST /api/users",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"mysecret\"\n}" },
+            "url": { "raw": "http://localhost:3000/api/users", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","users"] }
+          }
+        },
+        {
+          "name": "GET /api/users",
+          "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:3000/api/users", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","users"] } }
+        },
+        {
+          "name": "GET /api/users/:id",
+          "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:3000/api/users/{{userId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","users","{{userId}}"], "variable": [{ "key": "userId", "value": "<USER_ID>" }] } }
+        },
+        {
+          "name": "PATCH /api/users/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice Updated\"\n}" },
+            "url": { "raw": "http://localhost:3000/api/users/{{userId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","users","{{userId}}"], "variable": [{ "key": "userId", "value": "<USER_ID>" }] }
+          }
+        },
+        {
+          "name": "DELETE /api/users/:id",
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "http://localhost:3000/api/users/{{userId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","users","{{userId}}"], "variable": [{ "key": "userId", "value": "<USER_ID>" }] } }
+        }
+      ]
+    },
+    {
+      "name": "My Readings",
+      "item": [
+        {
+          "name": "POST /api/my-readings",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-email", "value": "alice@example.com" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2025-11-15\",\n  \"bloodPressure\": { \"systolic\": 120, \"diastolic\": 80 },\n  \"caloriesBurnt\": 500,\n  \"weight\": 72.5,\n  \"meta\": { \"notes\": \"Felt good\" }\n}"
+            },
+            "url": { "raw": "http://localhost:3000/api/my-readings", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-readings"] }
+          }
+        },
+        {
+          "name": "GET /api/my-readings/by-date",
+          "request": { "method": "GET", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-readings/by-date?date=2025-11-15", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-readings","by-date"], "query": [{ "key": "date", "value": "2025-11-15" }] } }
+        },
+        {
+          "name": "GET /api/my-readings",
+          "request": { "method": "GET", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-readings", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-readings"] } }
+        }
+      ]
+    },
+    {
+      "name": "My Exercises",
+      "item": [
+        {
+          "name": "POST /api/my-exercises",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-email", "value": "alice@example.com" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2025-11-15\",\n  \"name\": \"Morning Run\",\n  \"type\": \"cardio\",\n  \"distance\": 5.2,\n  \"intensity\": \"Moderate\",\n  \"duration\": 35,\n  \"repetitions\": 0,\n  \"sets\": 0,\n  \"weight\": 0,\n  \"meta\": { \"route\": \"park loop\" }\n}"
+            },
+            "url": { "raw": "http://localhost:3000/api/my-exercises", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-exercises"] }
+          }
+        },
+        {
+          "name": "GET /api/my-exercises/today",
+          "request": { "method": "GET", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-exercises/today", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-exercises","today"] } }
+        },
+        {
+          "name": "GET /api/my-exercises/by-date",
+          "request": { "method": "GET", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-exercises/by-date?date=2025-11-15", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-exercises","by-date"], "query": [{ "key": "date", "value": "2025-11-15" }] } }
+        },
+        {
+          "name": "GET /api/my-exercises/streaks",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-email", "value": "alice@example.com" }],
+            "url": { "raw": "http://localhost:3000/api/my-exercises/streaks", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-exercises","streaks"] }
+          }
+        },
+        {
+          "name": "DELETE /api/my-exercises/:id",
+          "request": { "method": "DELETE", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-exercises/{{exerciseId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-exercises","{{exerciseId}}"], "variable": [{ "key": "exerciseId", "value": "<EXERCISE_ID>" }] } }
+        }
+      ]
+    },
+    {
+      "name": "My Goals",
+      "item": [
+        {
+          "name": "POST /api/my-goals",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-email", "value": "alice@example.com" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Lose 5kg\",\n  \"type\": \"weight loss\",\n  \"targetWeight\": 68,\n  \"currentWeight\": 73,\n  \"targetRepetitions\": 0,\n  \"unit\": \"kgs\",\n  \"targetDate\": \"2026-03-01\",\n  \"targetDistance\": 0,\n  \"targetMinutes\": 0,\n  \"meta\": { \"notes\": \"Cut calories\" }\n}"
+            },
+            "url": { "raw": "http://localhost:3000/api/my-goals", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-goals"] }
+          }
+        },
+        {
+          "name": "GET /api/my-goals/current-year",
+          "request": { "method": "GET", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-goals/current-year", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-goals","current-year"] } }
+        },
+        {
+          "name": "DELETE /api/my-goals/:id",
+          "request": { "method": "DELETE", "header": [{ "key": "x-user-email", "value": "alice@example.com" }], "url": { "raw": "http://localhost:3000/api/my-goals/{{goalId}}", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","my-goals","{{goalId}}"], "variable": [{ "key": "goalId", "value": "<GOAL_ID>" }] } }
+        }
+      ]
+    },
+    {
+      "name": "Contact Us",
+      "item": [
+        {
+          "name": "POST /api/contact-us",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jane@example.com\",\n  \"message\": \"I love the app!\"\n}" },
+            "url": { "raw": "http://localhost:3000/api/contact-us", "protocol": "http", "host": ["localhost"], "port": "3000", "path": ["api","contact-us"] }
+          }
+        }
+      ]
+    }
+  ]
+}
